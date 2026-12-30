@@ -1246,10 +1246,10 @@ export default function AdminDashboard() {
                                 </td>
                                 <td>
                                   <button
-                                    className="btn-view-proof"
+                                    className="btn-sheet-pdf"
                                     onClick={() => handleDownloadStudentSheet(rec.studentId, rec.rollNumber)}
                                     disabled={studentReportDownloading[rec.studentId]}
-                                    style={{ fontSize: "10px", padding: "3px 6px", background: "rgba(59, 130, 246, 0.15)", borderColor: "#3b82f6", color: "#60a5fa" }}
+                                    style={{ width: "auto", padding: "4px 8px", fontSize: "11px" }}
                                     title="Download Student SAP Evaluation PDF"
                                   >
                                     📄 PDF

@@ -747,23 +747,32 @@ export default function ApproverDashboard() {
                               <div className="student-info-cell">
                                 <strong>{item.studentName}</strong>
                                 <span className="sub-text">Roll: {item.rollNumber || "N/A"}</span>
-                                <span className="sub-text" style={{ fontWeight: 600, color: "var(--accent-primary, #1a7a4c)" }}>
+                                <span className="sub-text" style={{ fontWeight: 600, color: "#0f766e" }}>
                                   Class: {item.year === 1 ? "I" : item.year === 2 ? "II" : item.year === 3 ? "III" : "IV"} Year — Section {item.section || "A"}
                                 </span>
                                 {item.advisorName && (
-                                  <span className="sub-text" style={{ fontSize: "0.72rem" }}>Advisor: {item.advisorName}</span>
+                                  <span
+                                    className="sub-text"
+                                    style={{
+                                      fontWeight: item.advisorIsAdmin ? 700 : 500,
+                                      color: item.advisorIsAdmin ? "#b45309" : undefined,
+                                    }}
+                                  >
+                                    Advisor: {item.advisorName}
+                                  </span>
                                 )}
                                 <div style={{ marginTop: "4px" }}>
                                   <span
                                     style={{
                                       display: "inline-block",
-                                      padding: "2px 8px",
-                                      borderRadius: "12px",
-                                      fontSize: "0.72rem",
+                                      padding: "2px 9px",
+                                      borderRadius: "999px",
+                                      fontSize: "0.71rem",
                                       fontWeight: 700,
-                                      background: "rgba(26, 122, 76, 0.15)",
-                                      color: "#1a7a4c",
-                                      border: "1px solid rgba(26, 122, 76, 0.3)",
+                                      background: "rgba(15, 118, 110, 0.12)",
+                                      color: "#0f766e",
+                                      border: "1px solid rgba(15, 118, 110, 0.3)",
+                                      whiteSpace: "nowrap",
                                     }}
                                   >
                                     🏆 SAP Mark: {item.sapMark !== undefined ? item.sapMark : calculateSAPMark(item.totalPointsApproved || 0)} / 5
@@ -789,37 +798,37 @@ export default function ApproverDashboard() {
 
                             {/* College & Location */}
                             <td>
-                              <div style={{ fontSize: "12px", fontWeight: "600", color: "#10b981" }}>
+                              <div style={{ fontSize: "12px", fontWeight: "600", color: "#0f766e" }}>
                                 🏛️ {item.collegeName || "Kongu Engineering College"}
                               </div>
-                              <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }}>
+                              <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px", whiteSpace: "nowrap" }}>
                                 {item.insideOrOutside === "Outside KEC" ? "📍 Outside KEC" : "📍 Inside KEC"}
-                                {item.isNational && <span style={{ marginLeft: "4px", color: "#f59e0b", fontWeight: "bold" }}>[National]</span>}
+                                {item.isNational && <span style={{ marginLeft: "4px", color: "#b45309", fontWeight: "bold" }}>[National]</span>}
                               </div>
                             </td>
 
                             {/* Result & Cash Prize */}
                             <td>
-                              <div style={{ fontSize: "12px", fontWeight: "600", color: item.participationStatus === "Winner" ? "#f59e0b" : "inherit" }}>
+                              <div style={{ fontSize: "12px", fontWeight: "600", color: item.participationStatus === "Winner" ? "#b45309" : "inherit", whiteSpace: "nowrap" }}>
                                 {item.participationStatus === "Winner" ? "🏆 Winner" : item.participationStatus === "Runner" ? "🥈 Runner" : "🎓 Participant"}
                               </div>
                               {hasCash ? (
-                                <div style={{ fontSize: "11px", color: "#10b981", fontWeight: "bold", marginTop: "2px" }}>
+                                <div style={{ fontSize: "11px", color: "#0f766e", fontWeight: "bold", marginTop: "2px", whiteSpace: "nowrap" }}>
                                   💰 ₹{item.cashPrizeAmount.toLocaleString("en-IN")}
                                 </div>
                               ) : (
-                                <div style={{ fontSize: "10px", color: "var(--text-muted)" }}>No Cash Prize</div>
+                                <div style={{ fontSize: "11px", color: "var(--text-muted)", whiteSpace: "nowrap" }}>No Cash Prize</div>
                               )}
                             </td>
 
                             {/* Claimed */}
-                            <td>
+                            <td style={{ whiteSpace: "nowrap" }}>
                               <strong>{item.pointsClaimed}</strong> pts
                             </td>
 
                             {/* Proof & Full Report */}
                             <td>
-                              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                              <div className="proof-actions-cell">
                                 {item.proofUrl ? (
                                   <button
                                     className="btn-view-proof"
@@ -831,13 +840,12 @@ export default function ApproverDashboard() {
                                   <span className="no-proof">No File</span>
                                 )}
                                 <button
-                                  className="btn-view-proof"
+                                  className="btn-sheet-pdf"
                                   onClick={() => handleDownloadStudentSheet(item.studentId, item.rollNumber)}
                                   disabled={studentReportDownloading[item.studentId]}
-                                  style={{ background: "rgba(59, 130, 246, 0.15)", borderColor: "#3b82f6", color: "#60a5fa" }}
                                   title="Download student's complete SAP Evaluation PDF"
                                 >
-                                  {studentReportDownloading[item.studentId] ? "..." : "📄 Sheet (PDF)"}
+                                  {studentReportDownloading[item.studentId] ? "Loading..." : "📄 Sheet (PDF)"}
                                 </button>
                               </div>
                             </td>
@@ -1321,10 +1329,10 @@ export default function ApproverDashboard() {
                                       </button>
                                     )}
                                     <button
-                                      className="btn-view-proof"
+                                      className="btn-sheet-pdf"
                                       onClick={() => handleDownloadStudentSheet(rec.studentId, rec.rollNumber)}
                                       disabled={studentReportDownloading[rec.studentId]}
-                                      style={{ fontSize: "10px", padding: "3px 6px", background: "rgba(59, 130, 246, 0.15)", borderColor: "#3b82f6", color: "#60a5fa" }}
+                                      style={{ width: "auto", padding: "4px 8px", fontSize: "11px" }}
                                       title="Download complete Student SAP Evaluation PDF"
                                     >
                                       📄 PDF
