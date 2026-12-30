@@ -215,7 +215,15 @@ export default function AdminDashboard() {
       ];
     });
     const csvContent = [header, ...rows]
-      .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+      .map((row) =>
+        row
+          .map((cell) => {
+            const str = String(cell ?? "");
+            const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+            return `"${safe.replace(/"/g, '""')}"`;
+          })
+          .join(",")
+      )
       .join("\n");
     const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8" });
     triggerFileDownload(blob, `SAP_Class_Summary_${Date.now()}.csv`, "text/csv");

@@ -742,6 +742,7 @@ export default function Dashboard() {
       {activeModalActivity && (
         <CertificateModal
           activity={activeModalActivity}
+          currentStudentId={user.id}
           onClose={() => setActiveModalActivity(null)}
         />
       )}
