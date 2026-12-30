@@ -4,7 +4,7 @@ export default function CertificateModal({ activity, onClose }) {
   if (!activity || !activity.proofUrl) return null;
 
   const fileUrl = activity.proofUrl;
-  const isPdf = activity.proofUrl.toLowerCase().endsWith(".pdf");
+  const isPdf = activity.proofUrl.split("?")[0].toLowerCase().endsWith(".pdf");
 
   return (
     <div className="modal-backdrop" onClick={onClose}>

@@ -1,7 +1,6 @@
 import { getItem } from "../utils/storage.js";
-import BASE_URL from "./config.js";
+import BASE_URL, { parseJsonResponse } from "./config.js";
 import { triggerFileDownload } from "./report.js";
-
 
 function authHeaders() {
   const token = getItem("token");
@@ -15,8 +14,8 @@ export async function getCategories() {
   const res = await fetch(`${BASE_URL}/points/categories`, {
     headers: authHeaders(),
   });
-  const result = await res.json();
-  if (!res.ok) throw new Error(result.message || "Failed to load categories");
+  const result = await parseJsonResponse(res, "Failed to load categories");
+  if (!res.ok) throw new Error(result?.message || "Failed to load categories");
   return result;
 }
 
@@ -26,8 +25,8 @@ export async function submitActivity(formData) {
     headers: authHeaders(), // don't set Content-Type manually — browser sets it for FormData
     body: formData,
   });
-  const result = await res.json();
-  if (!res.ok) throw new Error(result.message || "Submission failed");
+  const result = await parseJsonResponse(res, "Submission failed");
+  if (!res.ok) throw new Error(result?.message || "Submission failed");
   return result;
 }
 
@@ -35,8 +34,8 @@ export async function getMyPoints() {
   const res = await fetch(`${BASE_URL}/points/my-points`, {
     headers: authHeaders(),
   });
-  const result = await res.json();
-  if (!res.ok) throw new Error(result.message || "Failed to load points");
+  const result = await parseJsonResponse(res, "Failed to load points");
+  if (!res.ok) throw new Error(result?.message || "Failed to load points");
   return result;
 }
 
@@ -44,8 +43,8 @@ export async function getPendingActivities() {
   const res = await fetch(`${BASE_URL}/points/pending`, {
     headers: authHeaders(),
   });
-  const result = await res.json();
-  if (!res.ok) throw new Error(result.message || "Failed to load pending activities");
+  const result = await parseJsonResponse(res, "Failed to load pending activities");
+  if (!res.ok) throw new Error(result?.message || "Failed to load pending activities");
   return result;
 }
 
@@ -53,8 +52,8 @@ export async function getAllActivities() {
   const res = await fetch(`${BASE_URL}/points/all`, {
     headers: authHeaders(),
   });
-  const result = await res.json();
-  if (!res.ok) throw new Error(result.message || "Failed to load all activities");
+  const result = await parseJsonResponse(res, "Failed to load all activities");
+  if (!res.ok) throw new Error(result?.message || "Failed to load all activities");
   return result;
 }
 
@@ -67,8 +66,8 @@ export async function getStudentSummary(year = "", section = "") {
   const res = await fetch(`${BASE_URL}/points/student-summary${qStr}`, {
     headers: authHeaders(),
   });
-  const result = await res.json();
-  if (!res.ok) throw new Error(result.message || "Failed to load student summary");
+  const result = await parseJsonResponse(res, "Failed to load student summary");
+  if (!res.ok) throw new Error(result?.message || "Failed to load student summary");
   return result;
 }
 
@@ -82,8 +81,8 @@ export async function downloadAdvisorSummaryPdf(year = "", section = "") {
     headers: authHeaders(),
   });
   if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.message || "PDF download failed");
+    const err = await parseJsonResponse(res, "PDF download failed");
+    throw new Error(err?.message || "PDF download failed");
   }
   const blob = await res.blob();
   const filename = `SAP_Advisor_Summary_${Date.now()}.pdf`;
@@ -96,7 +95,7 @@ export async function reviewActivity(studentId, activityId, payload) {
     headers: { ...authHeaders(), "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  const result = await res.json();
-  if (!res.ok) throw new Error(result.message || "Review failed");
+  const result = await parseJsonResponse(res, "Review failed");
+  if (!res.ok) throw new Error(result?.message || "Review failed");
   return result;
 }

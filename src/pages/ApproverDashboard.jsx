@@ -110,7 +110,15 @@ export default function ApproverDashboard() {
       return;
     }
 
-    const parsedUser = JSON.parse(storedUser);
+    let parsedUser;
+    try {
+      parsedUser = JSON.parse(storedUser);
+    } catch {
+      removeItem("token");
+      removeItem("user");
+      navigate("/login");
+      return;
+    }
 
     (async () => {
       try {
@@ -251,14 +259,14 @@ export default function ApproverDashboard() {
         s.email || "",
         `${yrRoman} Year`,
         s.section || "A",
-        s.advisor?.name || "Ms.Deenu Mol",
+        s.advisor?.name || "Unassigned",
         ...categories.map((cat) => s.categoryCounts[cat] || 0),
         s.total,
         `${mark} / 5`,
       ];
     });
     const csvContent = [header, ...rows]
-      .map((row) => row.map((cell) => `"${cell}"`).join(","))
+      .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
       .join("\n");
     const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -608,7 +616,7 @@ export default function ApproverDashboard() {
                 <div className="stat-icon">📥</div>
                 <div className="stat-info">
                   <span className="stat-label">Pending Your Review</span>
-                  <span className="stat-value">{activitiesList.length}</span>
+                  <span className="stat-value">{activitiesList.filter((a) => a.currentStage === user.role).length}</span>
                 </div>
               </div>
 
@@ -1393,7 +1401,7 @@ export default function ApproverDashboard() {
                           </td>
                           <td>
                             <span className="sub-text" style={{ fontSize: "11px", fontWeight: 500 }}>
-                              {s.advisor?.name || "Ms.Deenu Mol"}
+                              {s.advisor?.name || "Unassigned"}
                             </span>
                           </td>
                           {summary.categories.map((cat) => (

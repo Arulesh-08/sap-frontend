@@ -1,5 +1,5 @@
 import { getItem } from "../utils/storage.js";
-import BASE_URL from "./config.js";
+import BASE_URL, { parseJsonResponse } from "./config.js";
 
 
 function authHeaders() {
@@ -15,8 +15,8 @@ export async function extractSapFile(file) {
     headers: authHeaders(),
     body: formData,
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || "Extraction failed.");
+  const data = await parseJsonResponse(res, "Extraction failed.");
+  if (!res.ok) throw new Error(data?.message || "Extraction failed.");
   // Pass kecFormatDetected flag through to the caller
   return data; // { sheets } or { kecFormatDetected: true, sheets: [] }
 }
@@ -28,8 +28,8 @@ export async function publishSapStructure(structure, sendNotifications = false) 
     headers: { "Content-Type": "application/json", ...authHeaders() },
     body: JSON.stringify({ structure, sendNotifications }),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || "Publish failed.");
+  const data = await parseJsonResponse(res, "Publish failed.");
+  if (!res.ok) throw new Error(data?.message || "Publish failed.");
   return data; // { message, notifiedCount }
 }
 
@@ -40,8 +40,8 @@ export async function publishKecDefault(sendNotifications = false) {
     headers: { "Content-Type": "application/json", ...authHeaders() },
     body: JSON.stringify({ sendNotifications }),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || "Failed to publish default.");
+  const data = await parseJsonResponse(res, "Failed to publish default.");
+  if (!res.ok) throw new Error(data?.message || "Failed to publish default.");
   return data;
 }
 
@@ -51,8 +51,8 @@ export async function revertToDefault() {
     method: "DELETE",
     headers: authHeaders(),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || "Failed to revert.");
+  const data = await parseJsonResponse(res, "Failed to revert.");
+  if (!res.ok) throw new Error(data?.message || "Failed to revert.");
   return data;
 }
 
@@ -60,7 +60,7 @@ export async function getCurrentSapStructure() {
   const res = await fetch(`${BASE_URL}/admin/sap-structure/current`, {
     headers: authHeaders(),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message || "Failed to fetch structure.");
+  const data = await parseJsonResponse(res, "Failed to fetch structure.");
+  if (!res.ok) throw new Error(data?.message || "Failed to fetch structure.");
   return data;
 }

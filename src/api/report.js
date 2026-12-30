@@ -1,5 +1,5 @@
 import { getItem } from "../utils/storage.js";
-import BASE_URL from "./config.js";
+import BASE_URL, { parseJsonResponse } from "./config.js";
 
 function authHeaders() {
   const token = getItem("token");
@@ -83,8 +83,8 @@ export async function getCategoryAnalytics(params = {}) {
     headers: authHeaders(),
   });
 
-  const result = await res.json();
-  if (!res.ok) throw new Error(result.message || "Failed to load category analytics");
+  const result = await parseJsonResponse(res, "Failed to load category analytics");
+  if (!res.ok) throw new Error(result?.message || "Failed to load category analytics");
   return result;
 }
 

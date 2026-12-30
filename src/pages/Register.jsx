@@ -1,6 +1,5 @@
-import { useState, useMemo, useEffect } from "react";
-import { getItem, setItem, removeItem, storageAvailable } from "../utils/storage.js";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useState, useMemo } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import PasswordInput from "../components/PasswordInput";
 import { registerUser } from "../api/auth.js";
 import KecLogo from "../components/KecLogo.jsx";
@@ -27,39 +26,29 @@ function getPasswordStrength(password) {
 
 export default function Register() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const prefillEmail = searchParams.get("email") || "";
-  const prefillName = searchParams.get("name") || "";
-
-  const rollFromEmail = prefillEmail.match(/\b(\d{2}[a-z]{2,4}\d{3})\b/i)?.[1]?.toUpperCase() || "";
 
   const [form, setForm] = useState({
-    name: prefillName,
-    email: prefillEmail,
+    name: "",
+    email: "",
     password: "",
     role: "student",
-    rollNumber: rollFromEmail,
+    rollNumber: "",
     department: "Information Technology",
+    year: 2,
+    section: "A",
   });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (prefillEmail && !form.email) {
-      setForm((prev) => ({
-        ...prev,
-        email: prefillEmail,
-        name: prev.name || prefillName,
-        rollNumber: prev.rollNumber || rollFromEmail,
-      }));
-    }
-  }, [prefillEmail, prefillName, rollFromEmail]);
-
   const strength = useMemo(() => getPasswordStrength(form.password), [form.password]);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: name === "year" ? Number(value) : value,
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -79,7 +68,12 @@ export default function Register() {
 
     setLoading(true);
     try {
-      await registerUser(form);
+      await registerUser({
+        ...form,
+        name: form.name.trim(),
+        email: form.email.trim().toLowerCase(),
+        rollNumber: form.rollNumber.trim().toUpperCase(),
+      });
       setSuccess("Account created successfully! Redirecting to login...");
       setTimeout(() => navigate("/login"), 1200);
     } catch (err) {
@@ -99,14 +93,6 @@ export default function Register() {
         </div>
 
         <form className="auth-form" onSubmit={handleSubmit}>
-          {prefillEmail && (
-            <div className="alert alert-info" style={{ display: "flex", alignItems: "center", gap: "10px", background: "rgba(59, 130, 246, 0.15)", border: "1px solid rgba(59, 130, 246, 0.35)", color: "#93c5fd" }}>
-              <span>🔐</span>
-              <span>
-                Google account <strong>{prefillEmail}</strong> is not registered yet. Please complete your registration details below to create your portal account.
-              </span>
-            </div>
-          )}
           {error && <div className="alert alert-error">{error}</div>}
           {success && <div className="alert alert-success">{success}</div>}
 
@@ -116,7 +102,7 @@ export default function Register() {
               <input
                 type="text"
                 name="name"
-                placeholder="e.g. Dr. K. Ramesh / Student Name"
+                placeholder="e.g. Student Full Name"
                 value={form.name}
                 onChange={handleChange}
                 required
@@ -129,11 +115,12 @@ export default function Register() {
               <input
                 type="email"
                 name="email"
-                placeholder="user@kongu.ac.in"
+                placeholder="student@kongu.edu"
                 value={form.email}
                 onChange={handleChange}
                 required
                 className="form-input"
+                autoComplete="email"
               />
             </div>
           </div>
@@ -147,6 +134,7 @@ export default function Register() {
                 value={form.password}
                 onChange={handleChange}
                 required
+                autoComplete="new-password"
               />
               {/* Password strength meter */}
               {form.password && (
@@ -213,7 +201,7 @@ export default function Register() {
           <div className="form-grid-2">
             <div className="form-group">
               <label>Year of Study</label>
-              <select name="year" value={form.year || 2} onChange={handleChange} className="form-input">
+              <select name="year" value={form.year} onChange={handleChange} className="form-input">
                 <option value={1}>1st Year (I Year)</option>
                 <option value={2}>2nd Year (II Year)</option>
                 <option value={3}>3rd Year (III Year)</option>
@@ -223,7 +211,7 @@ export default function Register() {
 
             <div className="form-group">
               <label>Class Section</label>
-              <select name="section" value={form.section || "A"} onChange={handleChange} className="form-input">
+              <select name="section" value={form.section} onChange={handleChange} className="form-input">
                 <option value="A">Section A</option>
                 <option value="B">Section B</option>
                 <option value="C">Section C</option>

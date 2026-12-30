@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { getItem, setItem, removeItem, storageAvailable } from "../utils/storage.js";
+import { setItem, storageAvailable } from "../utils/storage.js";
 import { Link, useNavigate } from "react-router-dom";
 import PasswordInput from "../components/PasswordInput.jsx";
-import { loginUser, loginWithGoogle } from "../api/auth.js";
+import { loginUser } from "../api/auth.js";
 import KecLogo from "../components/KecLogo.jsx";
-import GoogleSignInButton from "../components/GoogleSignInButton.jsx";
 import ThemeToggle from "../components/ThemeToggle.jsx";
 import itParkBg from "../assets/it_park.webp";
 
@@ -13,7 +12,6 @@ export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -51,32 +49,6 @@ export default function Login() {
     }
   };
 
-  const handleGoogleSuccess = async (data) => {
-    setError("");
-    setGoogleLoading(true);
-    try {
-      const result = await loginWithGoogle(data);
-      handleLoginSuccess(result);
-    } catch (err) {
-      if (err.notRegistered) {
-        setError(`⚠️ ${err.message || "Account not registered yet. Redirecting to sign up..."}`);
-        setTimeout(() => {
-          navigate(
-            `/register?email=${encodeURIComponent(err.email || "")}&name=${encodeURIComponent(err.name || "")}`
-          );
-        }, 1500);
-      } else {
-        setError(err.message);
-      }
-    } finally {
-      setGoogleLoading(false);
-    }
-  };
-
-  const handleGoogleError = (errMsg) => {
-    setError(errMsg);
-  };
-
   return (
     <>
       {!storageAvailable && (
@@ -96,7 +68,7 @@ export default function Login() {
             <KecLogo size={52} />
             <h1 className="auth-title">SAP Points Portal</h1>
             <p className="auth-subtitle">Kongu Engineering College Official Activity Verification System</p>
-            
+
             {/* Allowed Domain Indicators */}
             <div className="domain-badge-group">
               <span className="domain-badge">
@@ -116,22 +88,6 @@ export default function Login() {
               <span className="alert-text">{error}</span>
             </div>
           )}
-
-          {/* Google Sign-In Option */}
-          <div className="google-auth-block">
-            <GoogleSignInButton
-              onSuccess={handleGoogleSuccess}
-              onError={handleGoogleError}
-              loading={loading || googleLoading}
-            />
-            {googleLoading && (
-              <p className="google-loading-hint">Signing in with Google account...</p>
-            )}
-          </div>
-
-          <div className="auth-divider">
-            <span>or sign in with email</span>
-          </div>
 
           <form className="auth-form" onSubmit={handleSubmit}>
             <div className="form-group">
@@ -159,16 +115,17 @@ export default function Login() {
               <PasswordInput
                 id="login-password"
                 name="password"
-                placeholder="••••••••"
+                placeholder="Enter your password"
                 value={form.password}
                 onChange={handleChange}
                 required
+                autoComplete="current-password"
               />
             </div>
 
             <button
               type="submit"
-              disabled={loading || googleLoading}
+              disabled={loading}
               className="btn-auth-submit"
             >
               {loading ? (

@@ -1,17 +1,27 @@
 import { useState } from "react";
 
-export default function PasswordInput({ name, value, onChange, placeholder = "••••••••", required = false }) {
+export default function PasswordInput({
+  id,
+  name,
+  value,
+  onChange,
+  placeholder = "••••••••",
+  required = false,
+  autoComplete,
+}) {
   const [visible, setVisible] = useState(false);
 
   return (
     <div className="password-field-wrapper">
       <input
+        id={id}
         type={visible ? "text" : "password"}
         name={name}
         value={value}
         onChange={onChange}
         placeholder={placeholder}
         required={required}
+        autoComplete={autoComplete}
         className="form-input"
         style={{ width: "100%", paddingRight: "42px" }}
       />

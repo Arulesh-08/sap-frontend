@@ -92,7 +92,15 @@ export default function AdminDashboard() {
       navigate("/login");
       return;
     }
-    const parsedUser = JSON.parse(storedUser);
+    let parsedUser;
+    try {
+      parsedUser = JSON.parse(storedUser);
+    } catch {
+      removeItem("token");
+      removeItem("user");
+      navigate("/login");
+      return;
+    }
     if (parsedUser.role !== "admin") {
       navigate("/login");
       return;
@@ -200,14 +208,14 @@ export default function AdminDashboard() {
         s.email || "",
         `${yrRoman} Year`,
         s.section || "A",
-        s.advisor?.name || "Ms.Deenu Mol",
+        s.advisor?.name || "Unassigned",
         ...categories.map((cat) => s.categoryCounts[cat] || 0),
         s.total,
         `${mark} / 5`,
       ];
     });
     const csvContent = [header, ...rows]
-      .map((row) => row.map((cell) => `"${cell}"`).join(","))
+      .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
       .join("\n");
     const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8" });
     triggerFileDownload(blob, `SAP_Class_Summary_${Date.now()}.csv`, "text/csv");
@@ -344,7 +352,10 @@ export default function AdminDashboard() {
           headers: { ...authHeaders(), "Content-Type": "application/json" },
           body: JSON.stringify({
             status,
-            pointsApproved: inputs.pointsApproved || item.pointsClaimed,
+            pointsApproved:
+              inputs.pointsApproved !== undefined && inputs.pointsApproved !== ""
+                ? Number(inputs.pointsApproved)
+                : item.pointsClaimed,
             remarks: inputs.remarks || "",
           }),
         }
@@ -488,7 +499,12 @@ export default function AdminDashboard() {
                   <select
                     className="form-input"
                     value={createForm.year}
-                    onChange={(e) => setCreateForm({ ...createForm, year: Number(e.target.value) })}
+                    onChange={(e) => {
+                      const yr = Number(e.target.value);
+                      const yrRoman = yr === 1 ? "I" : yr === 2 ? "II" : yr === 3 ? "III" : "IV";
+                      const assigned = `${yrRoman}-IT-${createForm.section || "A"}`;
+                      setCreateForm({ ...createForm, year: yr, assignedClass: assigned });
+                    }}
                   >
                     <option value={1}>1st Year (I Year)</option>
                     <option value={2}>2nd Year (II Year)</option>
@@ -644,7 +660,7 @@ export default function AdminDashboard() {
                             <td>
                               {u.role === "student" ? (
                                 <span style={{ fontSize: "0.8rem", color: "var(--accent-primary, #1a7a4c)", fontWeight: 500 }}>
-                                  {u.advisor?.name || "Ms.Deenu Mol"}
+                                  {u.advisor?.name || "Unassigned"}
                                 </span>
                               ) : (
                                 <span className="sub-text">-</span>
@@ -781,7 +797,7 @@ export default function AdminDashboard() {
                           </td>
                           <td>
                             <span className="sub-text" style={{ fontSize: "11px", fontWeight: 500 }}>
-                              {s.advisor?.name || "Ms.Deenu Mol"}
+                              {s.advisor?.name || "Unassigned"}
                             </span>
                           </td>
                           {summary.categories.map((cat) => (

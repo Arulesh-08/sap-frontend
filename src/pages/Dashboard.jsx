@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getItem, setItem, removeItem, storageAvailable } from "../utils/storage.js";
+import { getItem, setItem, removeItem } from "../utils/storage.js";
 import { useNavigate } from "react-router-dom";
 import ThemeToggle from "../components/ThemeToggle";
 import { submitActivity, getMyPoints, getCategories } from "../api/points.js";
@@ -72,7 +72,15 @@ export default function Dashboard() {
       return;
     }
 
-    const parsedUser = JSON.parse(storedUser);
+    let parsedUser;
+    try {
+      parsedUser = JSON.parse(storedUser);
+    } catch {
+      removeItem("token");
+      removeItem("user");
+      navigate("/login");
+      return;
+    }
 
     // Refresh user info from the server in case an admin renamed/updated this
     // account since the last login — keeps the dashboard name always accurate.
@@ -96,6 +104,11 @@ export default function Dashboard() {
     }
 
     setUser(parsedUser);
+    setForm((prev) => ({
+      ...prev,
+      year: parsedUser.year || prev.year,
+      semester: parsedUser.semester || prev.semester,
+    }));
     loadPoints();
     loadCategories();
   }, []);
@@ -167,6 +180,11 @@ export default function Dashboard() {
       return;
     }
 
+    if (!certificate) {
+      setSubmitError("Please attach a certificate file (JPG, PNG, or PDF).");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -190,8 +208,12 @@ export default function Dashboard() {
 
       await submitActivity(data);
 
-      setSubmitSuccess("Activity certificate submitted for 3-tier approval (Mentor → Class Advisor → HOD)!");
-      setForm(EMPTY_FORM);
+      setSubmitSuccess("Activity certificate submitted for approval (Class Advisor → HOD)!");
+      setForm({
+        ...EMPTY_FORM,
+        year: user?.year || EMPTY_FORM.year,
+        semester: user?.semester || EMPTY_FORM.semester,
+      });
       setCertificate(null);
       e.target.reset();
 
@@ -309,7 +331,7 @@ export default function Dashboard() {
           <section className="glass-card form-card">
             <div className="card-header">
               <h3>Submit Activity Certificate</h3>
-              <span className="card-subtitle">Attach certificate (JPG, PNG, or PDF, max 70KB)</span>
+              <span className="card-subtitle">Attach certificate (JPG, PNG, or PDF, max 5MB)</span>
             </div>
 
             {structureError && (
@@ -554,13 +576,13 @@ export default function Dashboard() {
                       id="certificate-file"
                     />
                     <span className="file-hint">
-                      {certificate ? `Selected: ${certificate.name}` : "Upload JPG, PNG, or PDF Certificate (max 70KB)"}
+                      {certificate ? `Selected: ${certificate.name}` : "Upload JPG, PNG, or PDF Certificate (max 5MB)"}
                     </span>
                   </div>
                 </div>
 
                 <button type="submit" disabled={submitting} className="btn-submit">
-                  {submitting ? "Submitting..." : "Submit for Mentor Review →"}
+                  {submitting ? "Submitting..." : "Submit for Advisor Review →"}
                 </button>
               </form>
             )}
@@ -623,7 +645,7 @@ export default function Dashboard() {
                   </thead>
                   <tbody>
                     {filteredActivities.map((activity, idx) => {
-                      const stage = activity.currentStage || "mentor";
+                      const stage = activity.currentStage || "advisor";
                       const isCompleted = stage === "completed";
                       const hasCash = activity.hasCashPrize && activity.cashPrizeAmount > 0;
                       const dateStr = activity.eventDate ? new Date(activity.eventDate).toLocaleDateString("en-IN") : "-";
