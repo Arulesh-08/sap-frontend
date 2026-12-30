@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
+  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -11,10 +11,10 @@ export default function ThemeToggle() {
   return (
     <button
       className="theme-toggle-btn"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+      title={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
     >
-      {theme === "dark" ? "☀️" : "🌙"}
+      {theme === "light" ? "🌙" : "☀️"}
     </button>
   );
 }

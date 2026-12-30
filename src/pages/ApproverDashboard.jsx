@@ -259,7 +259,9 @@ export default function ApproverDashboard() {
         s.email || "",
         `${yrRoman} Year`,
         s.section || "A",
-        s.advisor?.name || "Unassigned",
+        s.advisor?.name && !s.advisor.isAdminFallback && s.advisor.role !== "admin"
+          ? s.advisor.name
+          : "Assigned to Admin",
         ...categories.map((cat) => s.categoryCounts[cat] || 0),
         s.total,
         `${mark} / 5`,
@@ -1409,7 +1411,9 @@ export default function ApproverDashboard() {
                           </td>
                           <td>
                             <span className="sub-text" style={{ fontSize: "11px", fontWeight: 500 }}>
-                              {s.advisor?.name || "Unassigned"}
+                              {s.advisor?.name && !s.advisor.isAdminFallback && s.advisor.role !== "admin"
+                                ? s.advisor.name
+                                : "Assigned to Admin"}
                             </span>
                           </td>
                           {summary.categories.map((cat) => (

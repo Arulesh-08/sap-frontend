@@ -70,9 +70,9 @@ function UploadStep({ onResult }) {
 
   return (
     <div>
-      <h3 style={{ color:"#e2e8f0", marginBottom:6 }}>Upload KEC SAP Document</h3>
-      <p style={{ color:"#94a3b8", fontSize:"0.85rem", marginBottom:16 }}>
-        Upload your <strong style={{ color:"#a5b4fc" }}>.docx SAP format file</strong> — the system will
+      <h3 style={{ color:"var(--text-main)", marginBottom:6 }}>Upload KEC SAP Document</h3>
+      <p style={{ color:"var(--text-muted)", fontSize:"0.85rem", marginBottom:16 }}>
+        Upload your <strong style={{ color:"#4338ca" }}>.docx SAP format file</strong> — the system will
         automatically scan and extract all categories, types, tiers and point values.
       </p>
 
@@ -83,16 +83,16 @@ function UploadStep({ onResult }) {
         style={{
           display:"flex", flexDirection:"column", alignItems:"center",
           padding:"40px 24px", borderRadius:14, cursor:"pointer",
-          border:`2px dashed ${dragging?"#6366f1":"rgba(255,255,255,0.15)"}`,
-          background: dragging?"rgba(99,102,241,0.08)":"rgba(255,255,255,0.03)",
+          border:`2px dashed ${dragging?"#4f46e5":"var(--border-color)"}`,
+          background: dragging?"rgba(79,70,229,0.08)":"rgba(15,23,42,0.02)",
           transition:"all 0.2s",
         }}
       >
         <div style={{ fontSize:"2.5rem", marginBottom:10 }}>📄</div>
-        <p style={{ color:"#cbd5e1", fontWeight:600, marginBottom:6 }}>
+        <p style={{ color:"var(--text-main)", fontWeight:600, marginBottom:6 }}>
           {loading ? "🔍 Scanning document…" : "Drag & drop SAP docx here"}
         </p>
-        <p style={{ color:"#64748b", fontSize:"0.76rem", marginBottom:14 }}>
+        <p style={{ color:"var(--text-muted)", fontSize:"0.76rem", marginBottom:14 }}>
           or click to browse (.xlsx, .xls, .docx)
         </p>
         <input
@@ -102,12 +102,12 @@ function UploadStep({ onResult }) {
           disabled={loading}
         />
         {loading
-          ? <span style={{ color:"#a5b4fc" }}>⏳ Extracting structure…</span>
+          ? <span style={{ color:"#4338ca" }}>⏳ Extracting structure…</span>
           : <span style={{
               padding:"7px 16px", borderRadius:7,
-              background:"rgba(99,102,241,0.2)",
-              color:"#a5b4fc", fontSize:"0.8rem",
-              border:"1px solid rgba(99,102,241,0.3)",
+              background:"rgba(79,70,229,0.12)",
+              color:"#4338ca", fontSize:"0.8rem", fontWeight:600,
+              border:"1px solid rgba(79,70,229,0.3)",
             }}>Browse File</span>
         }
       </label>
@@ -115,8 +115,8 @@ function UploadStep({ onResult }) {
       {error && (
         <div style={{
           marginTop:12, padding:"10px 14px", borderRadius:8,
-          background:"rgba(239,68,68,0.1)", border:"1px solid rgba(239,68,68,0.3)",
-          color:"#fca5a5", fontSize:"0.82rem",
+          background:"rgba(220,38,38,0.08)", border:"1px solid rgba(220,38,38,0.3)",
+          color:"#991b1b", fontSize:"0.82rem",
         }}>⚠️ {error}</div>
       )}
     </div>
@@ -474,10 +474,10 @@ export default function SapStructureManager() {
           }}>
             <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:12 }}>
               <div>
-                <p style={{ color:"#86efac", fontWeight:700, fontSize:"0.95rem", marginBottom:4 }}>
+                <p style={{ color:"#0f766e", fontWeight:700, fontSize:"0.95rem", marginBottom:4 }}>
                   🏫 Publish Official KEC Default (No Upload Needed)
                 </p>
-                <p style={{ color:"#64748b", fontSize:"0.8rem", marginBottom:8 }}>
+                <p style={{ color:"var(--text-muted)", fontSize:"0.8rem", marginBottom:8 }}>
                   Instantly activates the built-in KEC SAP structure (W.E.F 10.10.2025).
                 </p>
                 <label style={{ display:"inline-flex", alignItems:"center", gap:8, cursor:"pointer", userSelect:"none" }}>
@@ -485,9 +485,9 @@ export default function SapStructureManager() {
                     type="checkbox"
                     checked={sendNotifications}
                     onChange={(e) => setSendNotifications(e.target.checked)}
-                    style={{ width: 15, height: 15, cursor: "pointer", accentColor: "#22c55e" }}
+                    style={{ width: 15, height: 15, cursor: "pointer", accentColor: "#0f766e" }}
                   />
-                  <span style={{ color:"#a5b4fc", fontSize:"0.82rem", fontWeight:500 }}>
+                  <span style={{ color:"var(--text-main)", fontSize:"0.82rem", fontWeight:500 }}>
                     Send email notifications to users
                   </span>
                 </label>

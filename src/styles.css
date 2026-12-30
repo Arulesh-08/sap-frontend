@@ -1,19 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg-dark: #070F1E;
-  --bg-card: rgba(15, 23, 42, 0.75);
-  --border-color: rgba(255, 255, 255, 0.1);
-  --primary-emerald: #00C897;
-  --primary-emerald-hover: #00B084;
-  --kec-navy: #0B192C;
-  --kec-gold: #FFD700;
-  --text-main: #F8FAFC;
-  --text-muted: #94A3B8;
-  --accent-blue: #3B82F6;
-  --accent-purple: #8B5CF6;
-  --danger-red: #EF4444;
-  --warning-amber: #F59E0B;
+  --bg-dark: #f1f5f9;
+  --bg-card: #ffffff;
+  --border-color: rgba(15, 23, 42, 0.12);
+  --primary-emerald: #0f766e;
+  --primary-emerald-hover: #0d5c56;
+  --kec-navy: #0f172a;
+  --kec-gold: #b45309;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent-blue: #1d4ed8;
+  --accent-purple: #6d28d9;
+  --danger-red: #b91c1c;
+  --warning-amber: #b45309;
 }
 
 * {
@@ -25,10 +25,9 @@
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-dark);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(6, 78, 59, 0.35) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(11, 25, 44, 0.6) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(59, 130, 246, 0.05) 0px, transparent 50%);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(15, 118, 110, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(29, 78, 216, 0.06) 0px, transparent 50%);
   background-attachment: fixed;
   color: var(--text-main);
   min-height: 100vh;
@@ -45,10 +44,11 @@ body {
 
 /* Header Navbar */
 .portal-header {
-  background: rgba(11, 25, 44, 0.85);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
   padding: 14px 32px;
   display: flex;
   justify-content: space-between;
@@ -83,9 +83,9 @@ body {
 }
 
 .btn-logout {
-  background: rgba(239, 68, 68, 0.15);
-  color: #FCA5A5;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: rgba(185, 28, 28, 0.1);
+  color: #991b1b;
+  border: 1px solid rgba(185, 28, 28, 0.3);
   padding: 8px 16px;
   border-radius: 8px;
   font-weight: 600;
@@ -95,7 +95,7 @@ body {
 }
 
 .btn-logout:hover {
-  background: rgba(239, 68, 68, 0.3);
+  background: #b91c1c;
   color: #FFFFFF;
 }
 
@@ -113,14 +113,14 @@ body {
 
 /* Welcome Banner */
 .welcome-banner {
-  background: linear-gradient(135deg, rgba(6, 78, 59, 0.8) 0%, rgba(11, 25, 44, 0.9) 100%);
-  border: 1px solid rgba(0, 200, 151, 0.3);
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border: 1px solid rgba(15, 118, 110, 0.25);
   border-radius: 16px;
   padding: 28px 36px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
   position: relative;
   overflow: hidden;
 }
@@ -1602,9 +1602,9 @@ img {
 }
 
 .btn-change-password {
-  background: rgba(255, 255, 255, 0.05);
-  color: #E2E8F0;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.18);
   padding: 8px 16px;
   border-radius: 8px;
   font-weight: 600;
@@ -1635,26 +1635,68 @@ img {
 }
 
 .btn-change-password:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #FFFFFF;
+  background: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
 }
 
 
-/* ================= LIGHT THEME ================= */
+/* ================= LIGHT THEME (DEFAULT) ================= */
 [data-theme="light"] {
-  --bg-dark: #f4f6f8;
-  --bg-card: rgba(255, 255, 255, 0.9);
-  --border-color: rgba(0, 0, 0, 0.1);
-  --primary-emerald: #1a7a4c;
-  --primary-emerald-hover: #145c39;
-  --kec-navy: #1a3c34;
-  --kec-gold: #b8860b;
-  --text-main: #1a2332;
-  --text-muted: #5a6472;
-  --accent-blue: #2563eb;
-  --accent-purple: #7c3aed;
-  --danger-red: #dc2626;
-  --warning-amber: #b8860b;
+  --bg-dark: #f1f5f9;
+  --bg-card: #ffffff;
+  --border-color: rgba(15, 23, 42, 0.12);
+  --primary-emerald: #0f766e;
+  --primary-emerald-hover: #0d5c56;
+  --kec-navy: #0f172a;
+  --kec-gold: #b45309;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent-blue: #1d4ed8;
+  --accent-purple: #6d28d9;
+  --danger-red: #b91c1c;
+  --warning-amber: #b45309;
+}
+
+/* ================= DARK THEME (OPTIONAL TOGGLE) ================= */
+[data-theme="dark"] {
+  --bg-dark: #070F1E;
+  --bg-card: rgba(15, 23, 42, 0.85);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --primary-emerald: #00C897;
+  --primary-emerald-hover: #00B084;
+  --kec-navy: #0B192C;
+  --kec-gold: #FFD700;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --accent-blue: #3B82F6;
+  --accent-purple: #8B5CF6;
+  --danger-red: #EF4444;
+  --warning-amber: #F59E0B;
+}
+[data-theme="dark"] body {
+  background-color: #070F1E;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(6, 78, 59, 0.35) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(11, 25, 44, 0.6) 0px, transparent 50%);
+  color: #F8FAFC;
+}
+[data-theme="dark"] .portal-header {
+  background: rgba(11, 25, 44, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+[data-theme="dark"] .welcome-banner {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.8) 0%, rgba(11, 25, 44, 0.9) 100%);
+  border-color: rgba(0, 200, 151, 0.3);
+}
+[data-theme="dark"] .btn-change-password {
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+[data-theme="dark"] .btn-logout {
+  background: rgba(239, 68, 68, 0.18);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.35);
 }
 
 [data-theme="light"] body {
@@ -1786,11 +1828,46 @@ img {
 
 /* ================= LIGHT THEME — FULL COVERAGE ================= */
 [data-theme="light"] body {
-  background-color: #f4f6f8;
+  background-color: #f1f5f9;
   background-image:
-    radial-gradient(at 0% 0%, rgba(26, 122, 76, 0.06) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.04) 0px, transparent 50%);
-  color: #1a2332;
+    radial-gradient(at 0% 0%, rgba(15, 118, 110, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(29, 78, 216, 0.06) 0px, transparent 50%);
+  color: #0f172a;
+}
+
+/* Ensure dark text inside dark-mode toggle still has full contrast */
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .glass-card,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .auth-card-wrapper {
+  background: rgba(15, 23, 42, 0.88);
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .inline-number-input,
+[data-theme="dark"] .inline-text-input {
+  background: rgba(15, 23, 42, 0.9);
+  color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+[data-theme="dark"] .custom-table td {
+  background: rgba(15, 23, 42, 0.72);
+  color: #F8FAFC;
+}
+[data-theme="dark"] .user-name,
+[data-theme="dark"] .welcome-banner h2,
+[data-theme="dark"] .stat-value,
+[data-theme="dark"] .card-header h3,
+[data-theme="dark"] .auth-title {
+  color: #F8FAFC;
+}
+[data-theme="dark"] .user-detail,
+[data-theme="dark"] .welcome-banner p,
+[data-theme="dark"] .stat-label,
+[data-theme="dark"] .card-subtitle,
+[data-theme="dark"] .auth-subtitle {
+  color: #94A3B8;
 }
 
 /* Header / navbar */

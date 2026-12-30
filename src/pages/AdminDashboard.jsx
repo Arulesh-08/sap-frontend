@@ -208,7 +208,9 @@ export default function AdminDashboard() {
         s.email || "",
         `${yrRoman} Year`,
         s.section || "A",
-        s.advisor?.name || "Unassigned",
+        s.advisor?.name && !s.advisor.isAdminFallback && s.advisor.role !== "admin"
+          ? s.advisor.name
+          : "Assigned to Admin",
         ...categories.map((cat) => s.categoryCounts[cat] || 0),
         s.total,
         `${mark} / 5`,
@@ -330,8 +332,13 @@ export default function AdminDashboard() {
     }
   };
 
-  const handleDelete = async (userId, name) => {
-    if (!window.confirm(`Delete ${name}? This cannot be undone.`)) return;
+  const handleDelete = async (userObj) => {
+    const { _id: userId, name, role } = userObj;
+    const confirmText =
+      role === "advisor"
+        ? `Delete Class Advisor "${name}"?\n\nAll students assigned to this advisor will automatically be reassigned to Admin.`
+        : `Delete ${name}? This cannot be undone.`;
+    if (!window.confirm(confirmText)) return;
     setError("");
     setSuccess("");
     try {
@@ -341,7 +348,7 @@ export default function AdminDashboard() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message);
-      setSuccess("User deleted");
+      setSuccess(data.message || "User deleted");
       loadUsers();
     } catch (err) {
       setError(err.message);
@@ -667,8 +674,19 @@ export default function AdminDashboard() {
                             </td>
                             <td>
                               {u.role === "student" ? (
-                                <span style={{ fontSize: "0.8rem", color: "var(--accent-primary, #1a7a4c)", fontWeight: 500 }}>
-                                  {u.advisor?.name || "Unassigned"}
+                                <span
+                                  style={{
+                                    fontSize: "0.8rem",
+                                    color:
+                                      !u.advisor || u.advisor.isAdminFallback || u.advisor.role === "admin"
+                                        ? "#b45309"
+                                        : "var(--primary-emerald, #0f766e)",
+                                    fontWeight: 600,
+                                  }}
+                                >
+                                  {!u.advisor || u.advisor.isAdminFallback || u.advisor.role === "admin"
+                                    ? "Assigned to Admin"
+                                    : u.advisor.name}
                                 </span>
                               ) : (
                                 <span className="sub-text">-</span>
@@ -688,7 +706,7 @@ export default function AdminDashboard() {
                             </td>
                             <td>
                               {u.role !== "admin" && (
-                                <button className="btn-reject" onClick={() => handleDelete(u._id, u.name)}>
+                                <button className="btn-reject" onClick={() => handleDelete(u)}>
                                   Delete
                                 </button>
                               )}
@@ -805,7 +823,9 @@ export default function AdminDashboard() {
                           </td>
                           <td>
                             <span className="sub-text" style={{ fontSize: "11px", fontWeight: 500 }}>
-                              {s.advisor?.name || "Unassigned"}
+                              {s.advisor?.name && !s.advisor.isAdminFallback && s.advisor.role !== "admin"
+                                ? s.advisor.name
+                                : "Assigned to Admin"}
                             </span>
                           </td>
                           {summary.categories.map((cat) => (
