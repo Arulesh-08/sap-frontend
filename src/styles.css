@@ -236,13 +236,20 @@ body {
 /* Dashboard Grid Layout (Ultra Wide) */
 .dashboard-layout {
   display: grid;
-  grid-template-columns: 420px 1fr;
+  grid-template-columns: 400px minmax(0, 1fr);
   gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+
+.dashboard-layout > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (max-width: 1100px) {
   .dashboard-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -256,6 +263,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+  max-width: 100%;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
 }
 
@@ -388,10 +397,70 @@ body {
   border-color: var(--primary-emerald);
 }
 
-/* Custom Table Component */
+/* Custom Table Component — smooth horizontal scroll inside card */
 .table-responsive {
+  display: block;
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 118, 110, 0.5) rgba(15, 23, 42, 0.08);
+}
+
+.table-responsive::-webkit-scrollbar {
+  height: 9px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background: rgba(15, 118, 110, 0.55);
+  border-radius: 999px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 118, 110, 0.8);
+}
+
+/* Student Dashboard approval pipeline badges (clean vertical stack) */
+.pipeline-steps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 112px;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.06);
+  color: #475569;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+.step-badge.done {
+  background: rgba(15, 118, 110, 0.14);
+  color: #0d5c56;
+  border-color: rgba(15, 118, 110, 0.35);
+}
+
+.step-badge.current {
+  background: rgba(180, 83, 9, 0.14);
+  color: #92400e;
+  border-color: rgba(180, 83, 9, 0.35);
 }
 
 .custom-table {
@@ -462,6 +531,10 @@ body {
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   transition: all 0.2s ease;
 }
 
@@ -1041,6 +1114,16 @@ html, body {
   max-width: 100%;
 }
 
+/* CRITICAL: Allow tables inside .table-responsive to grow wider than their
+   container so users can actually slide/scroll left & right cleanly! */
+.table-responsive > table,
+.table-responsive > .custom-table {
+  max-width: none !important;
+  width: max-content;
+  min-width: 100%;
+  display: table !important;
+}
+
 img, svg {
   max-width: 100%;
   height: auto;
@@ -1261,9 +1344,12 @@ img {
     grid-template-columns: 1fr !important;
   }
 
-  table {
-    display: block;
-    overflow-x: auto;
+  .table-responsive > table,
+  .table-responsive > .custom-table {
+    display: table !important;
+    max-width: none !important;
+    width: max-content !important;
+    min-width: 780px;
   }
 
   img {
@@ -1679,7 +1765,8 @@ img {
 @media (min-width: 1400px) {
   .custom-table {
     table-layout: auto;
-    width: 100%;
+    min-width: 100%;
+    max-width: none !important;
   }
 }
 
